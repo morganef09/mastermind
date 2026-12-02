@@ -50,6 +50,11 @@
     .end-popup::backdrop { background:#18243b88; backdrop-filter:blur(3px) }
     .end-popup h2 { margin:0 0 10px; font-size:1.55rem }
     .end-popup p { margin:0 0 22px; color:var(--muted); line-height:1.5 }
+    @media (max-width:360px) {
+      body { padding-right:12px; padding-left:12px }
+      .slots { gap:6px }
+      .slot { flex-basis:28px; width:28px; height:28px }
+    }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important } }
   </style>
 </head>
