@@ -13,6 +13,11 @@ Jeu de Mastermind autonome, exécuté dans le navigateur à partir de `index.htm
 
 La palette visible et les règles de jeu restent définies par l’interface existante. Le contrat de l’API est décrit dans la spécification « API commune de test — Code secret en couleurs », contrat 0.2, règles `code-couleurs-1.0`.
 
+## Choix visuels
+
+Les reflets et dégradés des pions répondent à la demande d’un rendu de billes métalliques. Les couleurs ont ensuite été assombries pour les rendre plus nettes. Le code actuel utilise des reflets radiaux, des dégradés et des ombres pour cet effet. La version visuelle antérieure n’ayant pas été conservée dans les éléments disponibles, il n’est pas possible de comparer honnêtement une même bille avant et après le changement.
+
+
 ## API de test
 
 L’API est disponible uniquement avec le paramètre `test=1`, par exemple `index.html?test=1` ou l’URL publiée suivie de `?test=1`. Elle est alors exposée sous `window.codeSecretTest`. Sans ce paramètre, cette propriété n’est pas créée.
@@ -74,6 +79,9 @@ Ces cas donnent des résultats reproductibles avec `startGame({ secret: [...] })
 | rouge, rouge, bleu, vert | rouge, rouge, bleu, vert | 4 | 0 | Oui |
 | rouge, rouge, rouge, rouge | bleu, bleu, bleu, bleu | 0 | 0 | Oui |
 
+Dans le rapport J1, les trois lignes du tableau sont marquées « Oui » pour la conformité, mais les valeurs effectivement lues ne sont pas transcrites séparément. Les nombres du tableau sont les résultats attendus ; ils ne constituent pas, à eux seuls, des mesures observées.
+
+
 Le contrat prévoit aussi une victoire au dixième essai, une défaite après dix essais sans code exact, le refus d’une proposition invalide sans modifier le compteur et le redémarrage depuis un état final. Le résultat s'affiche avec un Pop-up écrivant "Bravo" ou "Fin de la partie, dommage tu feras mieux la prochaine fois". Suite à cela il y a la bonne réponse qui s'affiche.
 
 ## Lancer le jeu
@@ -84,9 +92,13 @@ Ouvrir `index.html` dans un navigateur. Pour le publier sur GitHub Pages, publie
 
 Vérification effectuée pour cette publication : la page GitHub Pages a été ouverte et son écran de jeu, sa palette et ses contrôles étaient visibles ; GitHub confirme la source `main` (`/(root)`). Le déroulement d’une partie, le calcul des indices et l’API `?test=1` n’ont pas été retestés. Après un essai, noter la version ou le commit, le comportement vérifié, le résultat attendu, le résultat observé et les limites rencontrées.
 
+Le rapport J1 du 1er décembre 2026 consigne 97 résultats sur cinq configurations : 90 réussis, 1 écart observé et 6 non vérifiés. L’écart observé concerne la vue tactile de 320 × 568 px : la largeur de page mesurée était de 326 px, pour un maximum attendu de 322 px. Une règle CSS sous 360 px resserre maintenant les cases et les marges ; la largeur obtenue après correction reste à mesurer dans un navigateur.
+
+Le rapport indique que les essais de partie ont été joués et les propositions évaluées dans les cinq configurations, mais ne transcrit pas séparément les scores effectivement lus pour les trois cas de contrôle. Aucune valeur observée supplémentaire n’est donc attribuée à ces essais dans ce README.
+
 ### Choix avec codex
 
-- Je lui ai fais modifié les couleurs des billes en leurs ajoutant un reflet.
+- Le reflet métallique des billes répond à ma demande d’un effet de billes ; j’ai ensuite demandé des couleurs plus sombres pour les rendre plus nettes.
 - Je lui ai fais générer mon jeu grâce à un modèle de jeu en ligne
 - J'ai ajouté l'API à l'aide de codex
 
